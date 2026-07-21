@@ -1,0 +1,272 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9ecb,#ffd6e8,#fff);
+    overflow-x:hidden;
+    text-align:center;
+    min-height:100vh;
+}
+
+/* Animated Background */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,#ff66b2,#ff99cc,#ffe6f2);
+    animation:bg 8s infinite alternate;
+    z-index:-3;
+}
+
+@keyframes bg{
+
+0%{
+background:#ff99cc;
+}
+
+50%{
+background:#ffd6e8;
+}
+
+100%{
+background:#ff66b2;
+}
+
+}
+
+/* Diary Book */
+
+.book{
+    width:90%;
+    max-width:500px;
+    margin:40px auto;
+    perspective:1000px;
+}
+
+.cover{
+    background:#ff4081;
+    color:white;
+    padding:50px;
+    border-radius:15px;
+    cursor:pointer;
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+    transition:1s;
+}
+
+.cover:hover{
+    transform:rotateY(-20deg);
+}
+
+.page{
+    display:none;
+    background:white;
+    color:#444;
+    padding:30px;
+    border-radius:15px;
+    margin-top:10px;
+    animation:openBook 1s;
+}
+
+@keyframes openBook{
+
+from{
+transform:rotateY(90deg);
+opacity:0;
+}
+
+to{
+transform:rotateY(0);
+opacity:1;
+}
+
+}
+
+.message{
+    font-size:20px;
+    line-height:35px;
+}
+
+/* Countdown */
+
+.countdown{
+    margin:30px;
+}
+
+.timer{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.timer div{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    width:90px;
+    box-shadow:0 5px 10px rgba(0,0,0,.2);
+}
+
+.timer span{
+    font-size:30px;
+    color:#ff1493;
+    font-weight:bold;
+}
+
+/* Celebrate Button */
+
+#celebrate{
+
+padding:15px 40px;
+
+font-size:20px;
+
+background:#ff1493;
+
+color:white;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+margin:30px;
+
+transition:.3s;
+
+}
+
+#celebrate:hover{
+
+transform:scale(1.1);
+
+background:#ff0066;
+
+}
+
+/* Heart Tree */
+
+.tree{
+
+position:relative;
+
+width:260px;
+
+height:320px;
+
+margin:auto;
+
+}
+
+.trunk{
+
+position:absolute;
+
+bottom:0;
+
+left:110px;
+
+width:40px;
+
+height:120px;
+
+background:brown;
+
+border-radius:10px;
+
+}
+
+.heart{
+
+position:absolute;
+
+font-size:34px;
+
+animation:beat 1s infinite;
+
+}
+
+@keyframes beat{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.3);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.h1{top:10px;left:110px;}
+.h2{top:40px;left:70px;}
+.h3{top:40px;left:150px;}
+.h4{top:80px;left:40px;}
+.h5{top:80px;left:110px;}
+.h6{top:80px;left:180px;}
+.h7{top:130px;left:70px;}
+.h8{top:130px;left:150px;}
+.h9{top:170px;left:110px;}
+
+/* Falling Flowers */
+
+.flower{
+
+position:fixed;
+
+top:-30px;
+
+font-size:25px;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(0) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.cover{
+padding:30px;
+}
+
+.message{
+font-size:18px;
+}
+
+.timer div{
+width:70px;
+padding:15px;
+}
+
+.timer span{
+font-size:24px;
+}
+
+.tree{
+transform:scale(.8);
+}
+
+}
